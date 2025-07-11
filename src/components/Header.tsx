@@ -1,17 +1,21 @@
 import { useState } from "react";
 import { Menu, X, Search, Heart, Phone, User } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Link, useLocation } from "react-router-dom";
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const location = useLocation();
 
   const navItems = [
     { name: "Find a Cruise", href: "#" },
-    { name: "Deals", href: "#" },
-    { name: "Ships", href: "#", active: true },
+    { name: "Deals", href: "/cruise-deals" },
+    { name: "Ships", href: "/cruise-ships" },
     { name: "Destinations", href: "#" },
     { name: "Manage My Cruise", href: "#" },
   ];
+
+  const isActive = (href: string) => location.pathname === href;
 
   return (
     <header className="bg-background border-b border-border sticky top-0 z-50 backdrop-blur-sm bg-background/95">
@@ -19,26 +23,38 @@ const Header = () => {
         <div className="flex items-center justify-between">
           {/* Logo */}
           <div className="flex items-center space-x-2">
-            <div className="w-8 h-8 bg-primary rounded-full flex items-center justify-center">
-              <span className="text-primary-foreground font-bold text-lg">RC</span>
-            </div>
-            <span className="font-bold text-xl text-primary">Royal Caribbean</span>
+            <Link to="/" className="flex items-center space-x-2">
+              <div className="w-8 h-8 bg-primary rounded-full flex items-center justify-center">
+                <span className="text-primary-foreground font-bold text-lg">RC</span>
+              </div>
+              <span className="font-bold text-xl text-primary">Royal Caribbean</span>
+            </Link>
           </div>
 
           {/* Desktop Navigation */}
           <nav className="hidden lg:flex items-center space-x-8">
             {navItems.map((item) => (
-              <a
-                key={item.name}
-                href={item.href}
-                className={`font-medium transition-colors hover:text-primary ${
-                  item.active 
-                    ? "text-primary border-b-2 border-primary pb-1" 
-                    : "text-muted-foreground"
-                }`}
-              >
-                {item.name}
-              </a>
+              item.href.startsWith('#') ? (
+                <a
+                  key={item.name}
+                  href={item.href}
+                  className="font-medium transition-colors hover:text-primary text-muted-foreground"
+                >
+                  {item.name}
+                </a>
+              ) : (
+                <Link
+                  key={item.name}
+                  to={item.href}
+                  className={`font-medium transition-colors hover:text-primary ${
+                    isActive(item.href)
+                      ? "text-primary border-b-2 border-primary pb-1" 
+                      : "text-muted-foreground"
+                  }`}
+                >
+                  {item.name}
+                </Link>
+              )
             ))}
           </nav>
 
@@ -79,16 +95,27 @@ const Header = () => {
           <nav className="lg:hidden mt-4 pb-4 border-t border-border pt-4">
             <div className="flex flex-col space-y-4">
               {navItems.map((item) => (
-                <a
-                  key={item.name}
-                  href={item.href}
-                  className={`font-medium transition-colors hover:text-primary ${
-                    item.active ? "text-primary" : "text-muted-foreground"
-                  }`}
-                  onClick={() => setIsMenuOpen(false)}
-                >
-                  {item.name}
-                </a>
+                item.href.startsWith('#') ? (
+                  <a
+                    key={item.name}
+                    href={item.href}
+                    className="font-medium transition-colors hover:text-primary text-muted-foreground"
+                    onClick={() => setIsMenuOpen(false)}
+                  >
+                    {item.name}
+                  </a>
+                ) : (
+                  <Link
+                    key={item.name}
+                    to={item.href}
+                    className={`font-medium transition-colors hover:text-primary ${
+                      isActive(item.href) ? "text-primary" : "text-muted-foreground"
+                    }`}
+                    onClick={() => setIsMenuOpen(false)}
+                  >
+                    {item.name}
+                  </Link>
+                )
               ))}
               <div className="flex items-center space-x-2 text-muted-foreground pt-4">
                 <Phone className="w-4 h-4" />
