@@ -1,5 +1,7 @@
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import { useState } from "react";
+import BookingDialog from "./BookingDialog";
 
 interface DealCardProps {
   title: string;
@@ -12,7 +14,20 @@ interface DealCardProps {
 }
 
 const DealCard = ({ title, subtitle, image, price, originalPrice, className = "", style }: DealCardProps) => {
+  const [isBookingOpen, setIsBookingOpen] = useState(false);
+
+  const handleBookNow = () => {
+    setIsBookingOpen(true);
+  };
+
   return (
+    <>
+      <BookingDialog 
+        isOpen={isBookingOpen}
+        onClose={() => setIsBookingOpen(false)}
+        cruiseTitle={title}
+        cruisePrice={price}
+      />
     <Card className={`ship-card group cursor-pointer ${className}`} style={style}>
       <div className="relative overflow-hidden">
         <img
@@ -29,7 +44,7 @@ const DealCard = ({ title, subtitle, image, price, originalPrice, className = ""
         </div>
         <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
         <div className="absolute bottom-4 left-4 right-4 text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-          <Button className="ocean-button w-full">
+          <Button className="ocean-button w-full" onClick={handleBookNow}>
             Book Now
           </Button>
         </div>
@@ -48,6 +63,7 @@ const DealCard = ({ title, subtitle, image, price, originalPrice, className = ""
         </div>
       </div>
     </Card>
+    </>
   );
 };
 
