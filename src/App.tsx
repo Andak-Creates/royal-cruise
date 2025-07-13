@@ -7,6 +7,9 @@ import Index from "./pages/Index";
 import CruiseDeals from "./pages/CruiseDeals";
 import LastMinuteDeals from "./pages/LastMinuteDeals";
 import CruiseShips from "./pages/CruiseShips";
+import FindCruise from "./pages/FindCruise";
+import SignIn from "./pages/SignIn";
+import Destinations from "./pages/Destinations";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -19,9 +22,12 @@ const App = () => (
       <BrowserRouter>
         <Routes>
           <Route path="/" element={<Index />} />
+          <Route path="/find-cruise" element={<FindCruise />} />
           <Route path="/cruise-deals" element={<CruiseDeals />} />
           <Route path="/cruise-deals/last-minute-cruises" element={<LastMinuteDeals />} />
           <Route path="/cruise-ships" element={<CruiseShips />} />
+          <Route path="/destinations" element={<Destinations />} />
+          <Route path="/sign-in" element={<SignIn />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>

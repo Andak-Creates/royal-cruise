@@ -8,11 +8,11 @@ const Header = () => {
   const location = useLocation();
 
   const navItems = [
-    { name: "Find a Cruise", href: "#" },
+    { name: "Find a Cruise", href: "/find-cruise" },
     { name: "Deals", href: "/cruise-deals" },
     { name: "Ships", href: "/cruise-ships" },
-    { name: "Destinations", href: "#" },
-    { name: "Manage My Cruise", href: "#" },
+    { name: "Destinations", href: "/destinations" },
+    { name: "Manage My Cruise", href: "/sign-in" },
   ];
 
   const isActive = (href: string) => location.pathname === href;
@@ -73,9 +73,11 @@ const Header = () => {
               <Heart className="w-5 h-5" />
             </Button>
             
-            <Button variant="outline" className="hidden md:flex">
-              <User className="w-4 h-4 mr-2" />
-              Sign In
+            <Button variant="outline" className="hidden md:flex" asChild>
+              <Link to="/sign-in">
+                <User className="w-4 h-4 mr-2" />
+                Sign In
+              </Link>
             </Button>
 
             {/* Mobile Menu Button */}
@@ -121,9 +123,11 @@ const Header = () => {
                 <Phone className="w-4 h-4" />
                 <span className="text-sm">866-562-7625</span>
               </div>
-              <Button variant="outline" className="self-start">
-                <User className="w-4 h-4 mr-2" />
-                Sign In
+              <Button variant="outline" className="self-start" asChild>
+                <Link to="/sign-in">
+                  <User className="w-4 h-4 mr-2" />
+                  Sign In
+                </Link>
               </Button>
             </div>
           </nav>
