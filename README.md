@@ -7,24 +7,24 @@
 ## **Features**
 
 - Fully responsive layout (desktop, tablet, mobile)
-- Beautiful modern UI with glassmorphism design accents
+- Beautiful modern UI
 - Vite + React setup for fast development
 - Tailwind CSS with animations and components
 - React Router v6 for smooth page navigation
 - Easily customizable colors, images, and content
-- Ready for deployment on Vercel, Netlify, or any static hosting
-- Supports multiple pages (Home, Portfolio, Contact, Studio, etc.)
+- Ready for deployment on Vercel, Netlify, or any hosting
+- Supports multiple pages
 - Modular component structure for easy expansion
 
 ---
 
 ## **Included Pages**
 
-1. **Home Page** – Showcase services, hero section, and featured projects
-2. **Portfolio** – Gallery section for projects or case studies
-3. **Studio** – Team and about section
-4. **Contact** – Contact form with email layout and company details
-5. **Footer & Navigation** – Responsive header, hamburger menu, and footer
+1. **Find A Cruise** – Showcase ships, hero section, and featured projects
+2. **Deals** – Gallery section for deals offered
+3. **Ships** – Discover ships
+4. **Destination** – DIscover Ports
+5. **Manage Cruise**
 
 ---
 
@@ -41,7 +41,7 @@
 1. Clone the repository:
 
 ```bash
-git clone https://github.com/yourusername/royal-cruise.git
+git clone https://github.com/Andak-Creates/royal-cruise
 cd royal-cruise
 Install dependencies:
 
@@ -66,7 +66,7 @@ npm run preview
 Customization
 Colors & Themes: Edit tailwind.config.js to adjust primary and secondary colors
 
-Images: Replace images in /public/glassImages/ with your own
+Images: Replace images in /src/assets/ with your own
 
 Content: Update texts in /src/pages components
 
@@ -81,5 +81,5 @@ Twitter/Instagram: @AndakCreates
 License
 Royal Cruise is sold as a commercial product template. Buyers may use it to build web projects, but resale of the template as-is is prohibited.
 
-Live Demo: https://lorem-glass.vercel.app
+Live Demo: https://royal-cruise.vercel.app/
 ```
