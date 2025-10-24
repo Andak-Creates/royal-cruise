@@ -1,73 +1,85 @@
-# Welcome to your Lovable project
+# Royal Cruise – Modern Vite + React Travel App Template
 
-## Project info
+**Royal Cruise** is a modern, responsive web app template built with **Vite**, **React**, **Tailwind CSS**, and **ShadCN UI components**. This template is perfect for travel agencies, cruise companies, or anyone who wants a clean, interactive travel web app.
 
-**URL**: https://lovable.dev/projects/2c7286aa-b2fe-42f8-b825-0af46659508b
+---
 
-## How can I edit this code?
+## **Features**
 
-There are several ways of editing your application.
+- Fully responsive layout (desktop, tablet, mobile)
+- Beautiful modern UI with glassmorphism design accents
+- Vite + React setup for fast development
+- Tailwind CSS with animations and components
+- React Router v6 for smooth page navigation
+- Easily customizable colors, images, and content
+- Ready for deployment on Vercel, Netlify, or any static hosting
+- Supports multiple pages (Home, Portfolio, Contact, Studio, etc.)
+- Modular component structure for easy expansion
 
-**Use Lovable**
+---
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/2c7286aa-b2fe-42f8-b825-0af46659508b) and start prompting.
+## **Included Pages**
 
-Changes made via Lovable will be committed automatically to this repo.
+1. **Home Page** – Showcase services, hero section, and featured projects
+2. **Portfolio** – Gallery section for projects or case studies
+3. **Studio** – Team and about section
+4. **Contact** – Contact form with email layout and company details
+5. **Footer & Navigation** – Responsive header, hamburger menu, and footer
 
-**Use your preferred IDE**
+---
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+## **Getting Started**
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+### **Requirements**
 
-Follow these steps:
+- Node.js >= 18
+- npm >= 9
+- Modern browser (Chrome, Edge, Firefox, Safari)
 
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
+### **Installation**
 
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
+1. Clone the repository:
 
-# Step 3: Install the necessary dependencies.
-npm i
+```bash
+git clone https://github.com/yourusername/royal-cruise.git
+cd royal-cruise
+Install dependencies:
 
-# Step 4: Start the development server with auto-reloading and an instant preview.
+bash
+Copy code
+npm install
+Run the development server:
+
+bash
+Copy code
 npm run dev
+Open your browser and visit:
+
+arduino
+Copy code
+http://localhost:8080
+Build for Production
+bash
+Copy code
+npm run build
+npm run preview
+Customization
+Colors & Themes: Edit tailwind.config.js to adjust primary and secondary colors
+
+Images: Replace images in /public/glassImages/ with your own
+
+Content: Update texts in /src/pages components
+
+Routing: Add new pages via react-router-dom
+
+Support
+If you encounter any issues, contact me at:
+
+Email: kelvinandak@gmail.com
+Twitter/Instagram: @AndakCreates
+
+License
+Royal Cruise is sold as a commercial product template. Buyers may use it to build web projects, but resale of the template as-is is prohibited.
+
+Live Demo: https://lorem-glass.vercel.app
 ```
-
-**Edit a file directly in GitHub**
-
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
-
-**Use GitHub Codespaces**
-
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
-
-## What technologies are used for this project?
-
-This project is built with:
-
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
-
-## How can I deploy this project?
-
-Simply open [Lovable](https://lovable.dev/projects/2c7286aa-b2fe-42f8-b825-0af46659508b) and click on Share -> Publish.
-
-## Can I connect a custom domain to my Lovable project?
-
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/tips-tricks/custom-domain#step-by-step-guide)
